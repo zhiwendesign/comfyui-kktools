@@ -1,5 +1,5 @@
 """
-ComfyUI Custom Node: kkLingsiNativePromptImage
+ComfyUI Custom Node: kkGPT-image_API
 kaka 原生 Prompt 生图节点 - 调用 MindAPI 生成图像
 """
 
@@ -1502,7 +1502,7 @@ class kkAPIConfig:
         },)
 
 
-class kkLingsiNativePromptImage:
+class kkGPT_image_API:
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -2106,12 +2106,8 @@ class kkLingsiNativePromptImage:
             raise RuntimeError(_json_dumps(debug)) from exc
 
 
-class kkGPT_image_API(kkLingsiNativePromptImage):
-    pass
-
-
 def generate_lingsi_image(api_key, prompt, model, aspect_ratio, resolution, count=1, image=None, base_url=DEFAULT_BASE_URL, quality=DEFAULT_QUALITY):
-    return kkLingsiNativePromptImage()._generate_single(
+    return kkGPT_image_API()._generate_single(
         api_key=api_key,
         prompt=prompt,
         model=model,

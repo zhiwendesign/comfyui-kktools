@@ -16,7 +16,6 @@ if current_dir not in sys.path:
 # nodes 文件夹路径
 nodes_dir = os.path.join(current_dir, "nodes")
 WEB_DIRECTORY = "./web"
-DISABLED_NODE_CLASSES = {"kkimage2_GAPI", "kkLingsiNativePromptImage", "kkImageAPI"}
 
 NODE_CHINESE_NAME_MAPPINGS = {
     "kkAudioMerge4": "音频四合一",
@@ -124,9 +123,6 @@ def discover_and_load_nodes():
         module_node_mappings = getattr(module, "NODE_CLASS_MAPPINGS", {})
 
         for class_name, node_class in module_node_mappings.items():
-            if class_name in DISABLED_NODE_CLASSES:
-                print(f"      ⏭️  跳过禁用节点: {class_name}")
-                continue
             if not (
                 isinstance(node_class, type)
                 and hasattr(node_class, 'INPUT_TYPES')
@@ -151,10 +147,6 @@ def discover_and_load_nodes():
                 hasattr(attr, 'RETURN_TYPES') and 
                 hasattr(attr, 'FUNCTION') and 
                 hasattr(attr, 'CATEGORY')):
-                if attr_name in DISABLED_NODE_CLASSES:
-                    print(f"      ⏭️  跳过禁用节点: {attr_name}")
-                    continue
-                
                 # 添加到映射
                 node_class_mappings[attr_name] = attr
                 
@@ -210,8 +202,7 @@ if not NODE_CLASS_MAPPINGS:
         ("video.py", ["kkVideoFirstLastFrames", "kkVideoFramesAdvanced", "kkVideoDepth", "kkVideoPose", "kkVideoCompare", "kkMergeVideos"]),
         ("audio.py", ["kkAudioMerge4"]),
         ("StoryboardScript.py", ["kkStoryboardScript", "kkStoryboardScriptLLM", "kkStoryboardShotOutput"]),
-        ("kk_image_api.py", ["kkImageAPI"]),
-        ("lingsi.py", ["kkLingsiNativePromptImage", "kkGPT_image_API"]),
+        ("lingsi.py", ["kkGPT_image_API"]),
     ]
     
     for file_name, class_names in nodes_to_load:
@@ -221,9 +212,6 @@ if not NODE_CLASS_MAPPINGS:
         module = load_module_from_file(module_name, file_path)
         if module:
             for class_name in class_names:
-                if class_name in DISABLED_NODE_CLASSES:
-                    print(f"   ⏭️  {class_name} 已禁用，跳过手动加载")
-                    continue
                 if hasattr(module, class_name):
                     NODE_CLASS_MAPPINGS[class_name] = getattr(module, class_name)
                     NODE_DISPLAY_NAME_MAPPINGS[class_name] = build_node_display_name(class_name)

@@ -62,7 +62,6 @@ pip install torchaudio
 - 如果你手里有旧工作流，请留意：
   - 大多数自有工具节点使用 `kk...` 前缀，旧名称可能需要替换
   - 旧工作流里的旧节点名需要重新选择或替换
-  - `kkLingsiNativePromptImage` 已移除菜单注册；请使用 `kkGPT-image_API`。
   - 旧工作流如果使用过 `kkVideoTextOCR`，需要手动移除或改用其他文本提取方案
 
 ## 📁 项目结构
@@ -164,15 +163,11 @@ pip install torchaudio
 | `OpenMAIC/音频` | `OpenMAIC_TTS设置`（🎙️ TTS 设置）、`OpenMAIC_文本转语音`（🔊 文本转语音）、`OpenMAIC_音频混音`（🎵 音频混音）、`OpenMAIC_字幕生成`（📝 字幕生成）、`OpenMAIC_FunASR字幕对齐`（🎙️ FunASR字幕对齐）、`OpenMAIC_简单字幕对齐`（📋 简单字幕对齐） |
 | `OpenMAIC/工具` | `OpenMAIC_拆分讲解列表`（🔢 拆分讲解列表）、`OpenMAIC_从动作提取字幕`（🎬 字幕时间点提取） |
 
-### 已停用节点
-
-- `kkimage2_GAPI`、`kkLingsiNativePromptImage` 和 `kkImageAPI` 已从菜单注册中停用。
-
 ---
 
 ## 🖼️ 图像模块
 
-源码位置：[nodes/image.py](nodes/image.py) 、[nodes/kcanvas.py](nodes/kcanvas.py)、[nodes/image_comparer.py](nodes/image_comparer.py)、[nodes/ImageSplit.py](nodes/ImageSplit.py)、[nodes/lingsi.py](nodes/lingsi.py)、[nodes/kkimage2_gapi.py](nodes/kkimage2_gapi.py)
+源码位置：[nodes/image.py](nodes/image.py) 、[nodes/kcanvas.py](nodes/kcanvas.py)、[nodes/image_comparer.py](nodes/image_comparer.py)、[nodes/ImageSplit.py](nodes/ImageSplit.py)、[nodes/lingsi.py](nodes/lingsi.py)
 
 ### kcanvas（HTML渲染）
 
@@ -296,11 +291,6 @@ pip install torchaudio
 - `raw_json` 会输出请求摘要、响应解析、图片候选信息和错误排查信息，便于定位接口返回异常。DNS 解析失败会短暂重试；读取超时等其他网络错误不会自动重复提交生图请求。
 - 出现 `api_key is required` 时，请检查本节点的 `api_key`，或连接并填写 `kk_API配置`。
 - 输出：`IMAGE`、`raw_json`、`PPT束`、`日志`、`Prompt`。`Prompt` 输出已展开所有图像和字符串引用后的完整提示词；内容审核失败时，日志会提示修改提示词或上传参考图像。
-
-### kkimage2_GAPI（已停用）
-
-- 源码仍保留，但已从菜单注册中停用，不属于当前可用节点。
-- 现有工作流请改用 `kkGPT-image_API`。
 
 ## 🔢 数学模块
 
